@@ -71,8 +71,8 @@ Edit `~/menubar-steps/config.json`:
 ## How the count behaves
 
 - It lags, because the strap syncs through your phone. Open the WHOOP app to sync.
-- It follows WHOOP's wake-to-wake cycle, so it starts over when you wake up, not
-  at midnight.
+- It follows WHOOP's sleep-based cycle, so it resets around your sleep, not at
+  midnight.
 
 ## Troubleshooting
 
