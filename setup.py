@@ -176,6 +176,7 @@ def main():
         print("Sign-in worked and tokens were saved, but fetching steps failed: %s" % e,
               file=sys.stderr)
         return 1
+    print("Now choose Refresh now in the menu bar.")
     return 0
 
 

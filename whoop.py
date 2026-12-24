@@ -33,6 +33,10 @@ class WhoopError(Exception):
     """Any other failure. The message is short and safe to show."""
 
 
+class NetworkError(WhoopError):
+    """The connection failed or timed out; trying again may work."""
+
+
 class Unauthorized(WhoopError):
     """The API refused the access token."""
 
@@ -114,7 +118,7 @@ def _request_json(request):
             detail = "timed out"
         else:  # other messages can quote the response, so fall back to the type
             detail = getattr(reason, "strerror", None) or type(reason).__name__
-        raise WhoopError("network error (%s)" % detail) from None
+        raise NetworkError("network error (%s)" % detail) from None
     try:
         return json.loads(body.decode())
     except ValueError:
@@ -122,7 +126,11 @@ def _request_json(request):
 
 
 def token_request(params):
-    """POST to the token endpoint. Never retried: the grant may be spent."""
+    """POST to the token endpoint. Not retried here: the grant may be spent.
+
+    The plugin does retry after a NetworkError. Its next scheduled run would
+    send the same refresh token anyway, so that is no riskier.
+    """
     request = urllib.request.Request(
         TOKEN_URL, data=urllib.parse.urlencode(params).encode())
     try:
